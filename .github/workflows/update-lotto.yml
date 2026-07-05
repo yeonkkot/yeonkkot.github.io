@@ -1,0 +1,78 @@
+name: Update Lotto Data
+
+on:
+  schedule:
+    - cron: '0 12 * * 6'   # 매주 토요일 21:00 KST (12:00 UTC)
+  workflow_dispatch:        # 수동 실행 버튼
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Update lotto data in index.html
+        run: |
+          python3 - << 'PYEOF'
+          import json, re, urllib.request
+
+          # 1) index.html 읽기
+          with open('index.html', encoding='utf-8') as f:
+              html = f.read()
+
+          # 2) 현재 박혀있는 LOTTO_DATA 추출
+          m = re.search(r'var LOTTO_DATA=(\[[\s\S]*?\]);', html)
+          data = json.loads(m.group(1))
+          have = len(data)
+          print('현재 회차수:', have)
+
+          # 3) 최신 회차 추정 (2002-12-07 1회, 매주)
+          import datetime
+          first = datetime.date(2002,12,7)
+          today = datetime.date.today()
+          latest_guess = (today - first).days // 7 + 1
+
+          # 4) 부족한 회차를 공식 API로 받아 추가
+          added = 0
+          no = have + 1
+          while no <= latest_guess + 1:
+              url = f'https://www.dhlottery.co.kr/common.do?method=getLottoNumber&drwNo={no}'
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0'})
+                  d = json.loads(urllib.request.urlopen(req, timeout=15).read().decode('utf-8'))
+              except Exception as e:
+                  print(no, '회 조회 실패:', e); break
+              if d.get('returnValue') != 'success':
+                  print(no, '회 아직 미추첨 - 종료'); break
+              row = [d['drwtNo1'],d['drwtNo2'],d['drwtNo3'],d['drwtNo4'],d['drwtNo5'],d['drwtNo6'],
+                     d['bnusNo'], d.get('firstPrzwnerCo',0) or 0, d.get('firstWinamnt',0) or 0]
+              data.append(row)
+              added += 1
+              print(no, '회 추가:', row)
+              no += 1
+
+          if added == 0:
+              print('새 회차 없음 - 종료')
+          else:
+              new_js = 'var LOTTO_DATA=' + json.dumps(data, separators=(',',':')) + ';'
+              html = re.sub(r'var LOTTO_DATA=\[[\s\S]*?\];', new_js, html, count=1)
+              with open('index.html','w',encoding='utf-8') as f:
+                  f.write(html)
+              print(f'총 {added}개 회차 추가 완료. 이제 {len(data)}회까지.')
+          PYEOF
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "변경 없음"
+          else
+            git config user.name "lotto-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add index.html
+            git commit -m "자동 업데이트: 새 로또 회차 추가"
+            git push
+          fi
