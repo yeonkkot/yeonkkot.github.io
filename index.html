@@ -340,6 +340,26 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .yt-thumb{width:130px;aspect-ratio:16/9;border-radius:9px;object-fit:cover;flex:0 0 auto;background:#000;}
 .yt-vtitle{font-size:13px;color:var(--ivory);line-height:1.5;font-weight:500;display:flex;align-items:center;}
 .yt-more{display:block;width:100%;padding:13px;border-radius:14px;background:linear-gradient(180deg,#ff5a52,#c4302b);color:#fff;font-size:14px;font-weight:700;text-align:center;text-decoration:none;margin-top:10px;}
+.dream-item{background:rgba(0,0,0,.17);border-radius:12px;padding:12px 14px;margin-top:9px;text-align:left;}
+.dream-item .di-s{font-size:13.5px;font-weight:700;color:var(--gold-soft);margin-bottom:4px;}
+.dream-item .di-t{font-size:13px;line-height:1.72;color:var(--ivory);}
+
+/* 타로 3장 */
+.tarot-fan .tcard-back.picked-back{background:linear-gradient(150deg,#e6c35c,#b8862a);color:#2d1b45;font-family:'Noto Serif KR';font-weight:700;font-size:15px;border-color:#fff3c0;}
+.tcard-fan.picked{transform:scale(.97);opacity:.9;}
+.tarot-guide{text-align:center;font-size:13.5px;color:var(--gold-soft);font-weight:700;margin:4px 0 10px;min-height:20px;}
+.tarot-3-title{text-align:center;font-family:'Noto Serif KR';font-size:19px;font-weight:700;color:var(--gold-soft);margin:8px 0 14px;}
+.tarot-pos{background:rgba(0,0,0,.17);border-radius:14px;padding:14px 16px;margin-top:11px;border-left:3px solid var(--gold);}
+.tarot-pos .tp-label{display:inline-block;font-size:11.5px;font-weight:700;color:#2d1b45;background:var(--gold-soft);border-radius:8px;padding:2px 10px;margin-bottom:8px;}
+.tarot-pos .tp-card{font-family:'Noto Serif KR';font-size:16px;font-weight:700;color:var(--ivory);margin-bottom:6px;}
+.tarot-pos .tp-dir{font-size:12px;color:var(--ivory-dim);font-weight:400;}
+.tarot-pos .tp-text{font-size:13px;line-height:1.75;color:var(--ivory);}
+.tarot-sec2{background:rgba(0,0,0,.14);border-radius:12px;padding:12px 15px;margin-top:9px;}
+.tarot-sec2 .ts-h{font-size:13px;font-weight:700;margin-bottom:5px;}
+.tarot-sec2 .ts-b{font-size:13px;line-height:1.72;color:var(--ivory);}
+.tarot-summary{background:linear-gradient(160deg,rgba(230,195,92,.14),rgba(246,182,203,.08));border:1px solid rgba(230,195,92,.4);border-radius:16px;padding:16px 18px;margin-top:14px;text-align:center;}
+.tarot-summary .tsum-h{font-family:'Noto Serif KR';font-size:15px;font-weight:700;color:var(--gold-soft);margin-bottom:8px;}
+.tarot-summary .tsum-b{font-size:13.5px;line-height:1.8;color:var(--ivory);}
 </style>
 <meta name="theme-color" content="#1a1230">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -462,9 +482,10 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 
   <div id="page-tarot" class="page">
     <div class="backbar"><button class="back-btn" data-go="home">← 목록</button><div class="page-title"><span class="pt-ic">🃏</span>타로</div></div>
-    <p class="lead">마음속으로 질문을 떠올리고<br>카드를 섞은 뒤 한 장을 골라 보세요</p>
+    <p class="lead">마음속으로 질문을 떠올리고<br>카드를 섞은 뒤 <b>세 장</b>을 골라 보세요<br><span style="font-size:12px;color:var(--ivory-dim)">(과거 · 현재 · 미래를 봅니다)</span></p>
     <div class="board">
       <button class="draw-btn" id="tarotShuffle" style="margin-bottom:8px"><span class="ic">🔀</span>카드 섞기</button>
+      <div class="tarot-guide" id="tarotGuide"></div>
       <div class="tarot-fan" id="tarotFan"></div>
       <div class="tarot-out" id="tarotOut"></div>
       <button class="copy-btn" id="tarotAgain" style="display:none;margin-top:14px">다시 뽑기</button>
@@ -507,12 +528,14 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 
   <div id="page-gunghap" class="page">
     <div class="backbar"><button class="back-btn" data-go="home">← 목록</button><div class="page-title"><span class="pt-ic">💑</span>궁합</div></div>
-    <p class="lead">두 사람의 이름과 생년을 넣으면<br>인연의 궁합을 살펴드려요</p>
+    <p class="lead">두 사람의 이름·성별·생년월일을 넣으면<br>인연의 궁합을 살펴드려요</p>
     <div class="board">
-      <div style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:6px">첫 번째 사람</div>
-      <div class="field-row"><div class="field"><label>이름</label><input class="txt" id="g1name" placeholder="이름" maxlength="8"></div><div class="field"><label>태어난 해</label><select id="g1year"></select></div></div>
-      <div style="font-size:12px;color:var(--gold);font-weight:700;margin:10px 0 6px">두 번째 사람</div>
-      <div class="field-row"><div class="field"><label>이름</label><input class="txt" id="g2name" placeholder="이름" maxlength="8"></div><div class="field"><label>태어난 해</label><select id="g2year"></select></div></div>
+      <div style="font-size:12.5px;color:var(--gold);font-weight:700;margin-bottom:6px">💗 첫 번째 사람</div>
+      <div class="field-row"><div class="field"><label>이름</label><input class="txt" id="g1name" placeholder="이름" maxlength="8"></div><div class="field"><label>성별</label><select id="g1sex"><option value="남">남자</option><option value="여">여자</option></select></div></div>
+      <div class="field-row" style="margin-top:8px"><div class="field"><label>생년</label><select id="g1year"></select></div><div class="field"><label>월</label><select id="g1month"></select></div><div class="field"><label>일</label><select id="g1day"></select></div></div>
+      <div style="font-size:12.5px;color:var(--gold);font-weight:700;margin:14px 0 6px">💗 두 번째 사람</div>
+      <div class="field-row"><div class="field"><label>이름</label><input class="txt" id="g2name" placeholder="이름" maxlength="8"></div><div class="field"><label>성별</label><select id="g2sex"><option value="여">여자</option><option value="남">남자</option></select></div></div>
+      <div class="field-row" style="margin-top:8px"><div class="field"><label>생년</label><select id="g2year"></select></div><div class="field"><label>월</label><select id="g2month"></select></div><div class="field"><label>일</label><select id="g2day"></select></div></div>
       <button class="draw-btn" id="gunghapBtn" style="margin-top:6px"><span class="ic">💑</span>궁합 보기</button>
       <div id="gunghapOut" style="margin-top:6px"></div>
     </div>
@@ -622,19 +645,6 @@ var TRAIT={'목':'따뜻하고 곧게 자라나는 나무의 기운을 지니셨
 var CHONG={'목':['오늘은 새싹이 흙을 밀어 올리듯, 조용한 노력이 결실로 향하는 날입니다. 서두르지 않아도 뿌리가 깊어지니, 한 걸음의 정성이면 충분합니다.','바람에 흔들려도 부러지지 않는 나무처럼, 유연함이 오늘의 힘입니다. 고집을 조금 내려놓으면 막혔던 일에 길이 트입니다.','작은 정성이 쌓여 큰 그늘을 이루는 하루입니다. 남을 위해 내어준 마음이 결국 나에게 돌아옵니다.'],'화':['환한 등불처럼 당신의 기운이 주변을 밝히는 날입니다. 웃음 한 번, 따뜻한 말 한마디가 복을 부릅니다.','밝은 인연과 반가운 소식이 문을 두드릴 수 있는 하루입니다. 차분한 열정이 오늘의 열쇠입니다.','열정이 솟는 날이니 하고 싶던 일을 시작하기 좋습니다. 다만 깊은 숨 한 번으로 마음을 고르세요.'],'토':['든든한 대지처럼 흔들림 없는 하루입니다. 서두르던 이들이 오늘은 당신께 기대어 옵니다.','묵묵한 신뢰가 가장 큰 자산이 되는 날입니다. 오늘 지킨 약속 하나가 훗날 큰 인연으로 이어집니다.','차곡차곡 쌓는 데 이로운 날입니다. 눈앞의 작은 이문보다 오래 갈 신용을 택하세요.'],'금':['맺고 끊음이 분명해지는 날입니다. 미뤄두었던 일을 정리하면 새 길이 활짝 열립니다.','흐트러진 것을 가지런히 하면 복이 깃드는 하루입니다. 다만 말이 날카로워지지 않게 살피세요.','오래 준비한 일에서 결실이 보이는 날입니다. 의리를 지키면 사람이 따르고 신의가 복이 됩니다.'],'수':['물처럼 유연하게 흐르면 막힘이 없는 날입니다. 흐름에 몸을 맡기면 뜻밖의 기회가 옵니다.','발품과 정보가 복을 부르는 하루입니다. 낮추는 마음이 결국 바다에 이르니 겸손이 복입니다.','총명함이 빛나는 날이니 배우고 살피는 일에 이롭습니다. 조용한 배려가 사람의 마음을 얻습니다.']};
 
 
-
-/* 1. 행운번호 */
-(function(){
-  var gamesEl=document.getElementById('games'),drawBtn=document.getElementById('drawBtn'),copyBtn=document.getElementById('copyBtn');
-  var countBtns=document.querySelectorAll('#page-lucky .count-pick button'),gameCount=1,lastResults=[];
-  function renderEmpty(){gamesEl.innerHTML='';var balls=document.createElement('div');balls.className='balls';for(var i=0;i<6;i++){var b=document.createElement('div');b.className='ball empty';b.textContent='?';balls.appendChild(b);}gamesEl.appendChild(balls);}
-  function renderResults(r){gamesEl.innerHTML='';var delay=0;r.forEach(function(g,gi){var row=document.createElement('div');if(r.length>1){var lbl=document.createElement('div');lbl.className='game-label';lbl.textContent=(gi+1)+'게임';row.appendChild(lbl);}var balls=document.createElement('div');balls.className='balls';g.forEach(function(n){var b=makeBall(n,' appear');b.style.animationDelay=delay+'ms';balls.appendChild(b);delay+=70;});delay+=100;row.appendChild(balls);gamesEl.appendChild(row);});}
-  function draw(){lastResults=[];for(var i=0;i<gameCount;i++)lastResults.push(pick6(Math.random));renderResults(lastResults);copyBtn.disabled=false;copyBtn.textContent='번호 복사하기';copyBtn.classList.remove('done');drawBtn.innerHTML='<span class="ic">🙏</span>다시 뽑기';}
-  function copyText(){var lines=lastResults.map(function(g,i){var p=lastResults.length>1?((i+1)+'게임: '):'';return p+g.join(', ');});return'🪷 연꽃법음 오늘의 행운번호 🪷\n'+lines.join('\n');}
-  function doCopy(){if(!lastResults.length)return;var text=copyText();var done=function(){copyBtn.textContent='복사됐어요 ✓';copyBtn.classList.add('done');setTimeout(function(){copyBtn.textContent='번호 복사하기';copyBtn.classList.remove('done');},2000);};function fb(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(fb);}else fb();}
-  countBtns.forEach(function(btn){btn.addEventListener('click',function(){countBtns.forEach(function(b){b.classList.remove('on');});btn.classList.add('on');gameCount=parseInt(btn.getAttribute('data-count'),10);});});
-  drawBtn.addEventListener('click',draw);copyBtn.addEventListener('click',doCopy);renderEmpty();
-})();
 
 /* 3. 오늘의 운세 */
 (function(){
@@ -776,26 +786,60 @@ var CHONG={'목':['오늘은 새싹이 흙을 밀어 올리듯, 조용한 노력
     {n:'XX 심판',ic:'📯',up:'부활과 결단, 새 국면의 카드입니다. 지난 일을 정리하고 다시 일어설 때입니다.',rev:'미련과 망설임이 있습니다. 과거를 놓아주면 앞이 열립니다.',love:'묵은 인연이 되살아나거나 관계가 새 국면을 맞습니다.',money:'지난 노력이 결실로 돌아옵니다. 중요한 결정을 내리기 좋습니다.',adv:'지난 일을 매듭짓고 새롭게 일어서세요. 지금이 그때입니다.'},
     {n:'XXI 세계',ic:'🌍',up:'완성과 성취, 조화의 카드입니다. 오랜 여정이 결실을 맺는 순간입니다.',rev:'마무리가 조금 남았습니다. 마지막 한 걸음에 정성을 다하세요.',love:'완전하고 조화로운 사랑의 완성입니다. 오래도록 행복합니다.',money:'큰 성취와 결실의 카드입니다. 목표를 이루는 뿌듯한 시기입니다.',adv:'하나의 여정이 완성됩니다. 그동안의 당신을 마음껏 칭찬하세요.'}
   ];
-  var fan=document.getElementById('tarotFan'),out=document.getElementById('tarotOut'),again=document.getElementById('tarotAgain'),shuffle=document.getElementById('tarotShuffle');
+  var fan=document.getElementById('tarotFan'),out=document.getElementById('tarotOut'),again=document.getElementById('tarotAgain'),shuffle=document.getElementById('tarotShuffle'),guide=document.getElementById('tarotGuide');
+  var pool=[],picked=[];
+  var POS=[['과거','지난 시간을 돌아보면'],['현재','지금 당신은'],['미래','앞으로 다가올 날에는']];
+  function updateGuide(){
+    if(picked.length===0)guide.textContent='카드를 섞고, 마음이 가는 카드를 고르세요 (과거)';
+    else if(picked.length===1)guide.textContent='두 번째 카드를 고르세요 (현재)';
+    else if(picked.length===2)guide.textContent='마지막 카드를 고르세요 (미래)';
+    else guide.textContent='';
+  }
   function layout(){
-    out.innerHTML='';again.style.display='none';fan.style.display='flex';fan.innerHTML='';
-    var N=5;
-    for(var i=0;i<N;i++){var c=document.createElement('div');c.className='tcard-fan';c.innerHTML='<div class="tcard-back">🪷 '+(i+1)+'번 카드</div>';c.addEventListener('click',function(){reveal();});fan.appendChild(c);}
+    picked=[];out.innerHTML='';again.style.display='none';fan.style.display='flex';fan.innerHTML='';
+    pool=[];var used={};var N=7;
+    for(var k=0;k<N;k++){var i;do{i=Math.floor(Math.random()*T.length);}while(used[i]);used[i]=1;pool.push({idx:i,up:Math.random()<0.62});}
+    for(var k=0;k<N;k++){(function(k){var c=document.createElement('div');c.className='tcard-fan';c.innerHTML='<div class="tcard-back">🪷 '+(k+1)+'</div>';c.addEventListener('click',function(){selectCard(k,c);});fan.appendChild(c);})(k);}
+    updateGuide();
   }
   function doShuffle(){var cards=fan.querySelectorAll('.tcard-fan');cards.forEach(function(c){c.classList.add('shuffling');});setTimeout(layout,520);}
-  function reveal(){
-    var card=T[Math.floor(Math.random()*T.length)];var up=Math.random()<0.6;
-    fan.style.display='none';
-    var dirBadge=up?'<div class="tc-dir tc-up">정방향 ↑</div>':'<div class="tc-dir tc-rev">역방향 ↓</div>';
-    var loveNote=up?card.love:card.love+' 다만 지금은 조금 신중하게 살펴보세요.';
-    var moneyNote=up?card.money:card.money+' 서두르지 말고 때를 기다리는 것이 좋습니다.';
-    out.innerHTML='<div class="tarot-card"><div class="tc-ic">'+card.ic+'</div><div class="tc-name">'+card.n+'</div>'+dirBadge+
-      '<div class="tc-text">'+(up?card.up:card.rev)+'</div>'+
-      '<div class="tc-sec"><div class="tcs-h" style="color:var(--lotus)">💞 사랑운</div><div class="tcs-b">'+loveNote+'</div></div>'+
-      '<div class="tc-sec"><div class="tcs-h" style="color:var(--gold-soft)">💰 금전운</div><div class="tcs-b">'+moneyNote+'</div></div>'+
-      '<div class="tc-sec"><div class="tcs-h" style="color:#b6d95f">🍃 오늘의 조언</div><div class="tcs-b">'+card.adv+'</div></div>'+
-      '</div><div class="fr-num-label">이 카드가 전하는 행운번호</div>';
-    balls6(pick6(seedRand(hashStr(card.n)+(up?7:3)+(Date.now()%99999))),out);
+  function selectCard(k,el){
+    if(el.classList.contains('picked'))return;
+    if(picked.length>=3)return;
+    var posName=POS[picked.length][0];
+    el.classList.add('picked');
+    el.innerHTML='<div class="tcard-back picked-back">'+posName+'</div>';
+    picked.push(pool[k]);
+    if(picked.length===3){updateGuide();setTimeout(showResult,450);}
+    else updateGuide();
+  }
+  function showResult(){
+    fan.style.display='none';guide.textContent='';
+    var h='<div class="tarot-3-title">🔮 세 장의 카드 풀이</div>';
+    picked.forEach(function(p,i){
+      var card=T[p.idx];var dir=p.up?'정방향 ↑':'역방향 ↓';
+      var meaning=p.up?card.up:card.rev;
+      h+='<div class="tarot-pos"><div class="tp-label">'+POS[i][0]+'</div><div class="tp-card">'+card.ic+' '+card.n+' <span class="tp-dir">('+dir+')</span></div><div class="tp-text">'+POS[i][1]+', '+meaning+'</div></div>';
+    });
+    var cur=T[picked[1].idx],fut=T[picked[2].idx];
+    var curUp=picked[1].up;
+    var loveNote=curUp?cur.love:cur.love+' 다만 지금은 조금 신중하게 살펴보세요.';
+    var moneyNote=curUp?cur.money:cur.money+' 서두르지 말고 때를 기다리는 것이 좋습니다.';
+    h+='<div class="tarot-sec2"><div class="ts-h" style="color:var(--lotus)">💞 사랑운</div><div class="ts-b">'+loveNote+'</div></div>';
+    h+='<div class="tarot-sec2"><div class="ts-h" style="color:var(--gold-soft)">💰 재물운</div><div class="ts-b">'+moneyNote+'</div></div>';
+    h+='<div class="tarot-sec2"><div class="ts-h" style="color:#b6d95f">🍃 오늘의 조언</div><div class="ts-b">'+fut.adv+'</div></div>';
+    // 종합
+    var upCount=picked.filter(function(p){return p.up;}).length;
+    var sum;
+    if(upCount>=3)sum='세 장 모두 밝은 기운으로 이어집니다. 지난 노력이 지금을 거쳐 좋은 미래로 흐르고 있으니, 자신을 믿고 나아가면 뜻하는 바가 이루어집니다.';
+    else if(upCount===2)sum='전체적으로 흐름이 순조롭습니다. 한 가지 살필 부분이 있으나, 마음을 편히 하고 한 걸음씩 나아가면 좋은 결과로 이어집니다.';
+    else if(upCount===1)sum='지금은 잠시 고르며 정비하는 시기입니다. 서두르지 말고 마음을 다잡으면, 흐름은 반드시 밝은 쪽으로 바뀌어 갑니다.';
+    else sum='지금은 안으로 힘을 모으는 때입니다. 조급함을 내려놓고 자신을 다독이면, 머지않아 새로운 길이 환하게 열립니다.';
+    h+='<div class="tarot-summary"><div class="tsum-h">✨ 종합 해석</div><div class="tsum-b">'+sum+'</div></div>';
+    h+='<div class="fr-num-label">세 장의 카드가 전하는 행운번호</div>';
+    out.innerHTML=h;
+    var seed=hashStr(T[picked[0].idx].n+T[picked[1].idx].n+T[picked[2].idx].n)+(Date.now()%99999);
+    balls6(pick6(seedRand(seed)),out);
     again.style.display='block';
   }
   shuffle.addEventListener('click',doShuffle);
@@ -803,13 +847,135 @@ var CHONG={'목':['오늘은 새싹이 흙을 밀어 올리듯, 조용한 노력
   layout();
 })();
 
-/* 7. 꿈 해몽 */
+/* 7. 꿈 해몽 (상황별) */
 (function(){
-  var DREAMS=[{ic:'🐷',n:'돼지',lv:'great',t:'재물이 굴러 들어오는 최고의 길몽입니다. 돼지를 품에 안거나 집으로 들어오면 뜻밖의 금전운이 크게 열립니다.'},{ic:'🐲',n:'용',lv:'great',t:'승천하는 용은 출세와 성공, 큰 명예를 뜻합니다. 오래 품어온 소원이 이루어질 조짐이니 큰 뜻을 세우기 좋습니다.'},{ic:'🐍',n:'뱀',lv:'good',t:'뱀은 재물과 지혜, 생명력을 상징합니다. 몸을 감거나 따라오면 재물운이 따릅니다. 물리는 꿈은 건강을 살피라는 신호입니다.'},{ic:'💧',n:'맑은 물',lv:'good',t:'맑은 물은 재물과 정화를 뜻합니다. 넘실대는 강·바다는 큰 재물의 흐름을, 우물은 마르지 않는 복을 상징합니다.'},{ic:'🔥',n:'불',lv:'good',t:'활활 타오르는 불은 번성과 재물을 상징합니다. 집이나 산이 크게 타오르면 살림과 사업이 크게 이는 길몽입니다.'},{ic:'💩',n:'똥',lv:'great',t:'똥을 밟거나 뒤집어쓰는 꿈은 큰 재물이 들어오는 대표적 길몽입니다. 더럽다 여기지 마세요, 복이 넘치는 신호입니다.'},{ic:'🙏',n:'조상님',lv:'good',t:'조상님이 밝은 얼굴로 나타나면 보살핌과 좋은 소식을 뜻합니다. 무언가를 주시면 특히 길합니다.'},{ic:'🦷',n:'이빨',lv:'care',t:'이가 빠지는 꿈은 변화를 뜻합니다. 아랫니는 집안일, 윗니는 바깥일의 변화로 봅니다. 차분히 살피면 무탈합니다.'},{ic:'👶',n:'아기',lv:'good',t:'아기를 안거나 얻는 꿈은 새로운 시작과 결실을 뜻합니다. 우는 아기는 근심을 덜라는 신호입니다.'},{ic:'💰',n:'돈',lv:'good',t:'돈을 줍거나 받는 꿈은 재물운의 상승을 뜻합니다. 큰돈 뭉치를 얻으면 뜻밖의 이득이 따릅니다.'},{ic:'💎',n:'금·보석',lv:'great',t:'금·보석을 얻는 꿈은 귀한 재물과 명예를 상징합니다. 반짝이는 보석을 쥐면 오래 바라던 일이 빛을 봅니다.'},{ic:'🐯',n:'호랑이',lv:'good',t:'호랑이는 권세와 귀인을 상징합니다. 타거나 품는 꿈은 출세와 든든한 후원을 뜻하는 길몽입니다.'},{ic:'🌾',n:'곡식·쌀',lv:'good',t:'가득한 곡식과 쌀은 풍요와 재물을 뜻합니다. 알곡이 넘치는 꿈은 살림이 넉넉해질 조짐입니다.'},{ic:'💒',n:'결혼',lv:'good',t:'혼례를 치르는 꿈은 새로운 인연과 경사를 뜻합니다. 좋은 마음으로 받아들이세요.'},{ic:'⚰️',n:'죽음',lv:'great',t:'죽는 꿈은 새로운 시작과 재물, 장수를 뜻하는 반전 길몽입니다. 낡은 것이 가고 새 복이 드는 신호입니다.'},{ic:'🩸',n:'피',lv:'good',t:'피는 재물을 상징합니다. 흠뻑 보거나 몸에 묻는 꿈은 뜻밖의 금전운을 뜻하니 반가이 여기세요.'},{ic:'⛰️',n:'산',lv:'good',t:'높은 산에 오르는 꿈은 목표 달성과 지위 상승을 뜻합니다. 정상에 서면 결실을 맺을 조짐입니다.'},{ic:'🐟',n:'물고기',lv:'good',t:'펄떡이는 물고기를 잡는 꿈은 재물과 결실의 대표 길몽입니다. 큰 물고기일수록 큰 이득을 뜻합니다.'},{ic:'🌸',n:'꽃',lv:'good',t:'활짝 핀 꽃은 경사와 사랑, 결실을 뜻합니다. 꽃을 받거나 꽃밭을 거니는 꿈은 기쁜 소식의 조짐입니다.'},{ic:'☔',n:'비·눈',lv:'good',t:'촉촉한 비와 소복한 눈은 재물과 정화를 뜻합니다. 메마른 땅을 적시듯 막힌 일이 풀릴 조짐입니다.'},{ic:'👟',n:'신발',lv:'care',t:'새 신발은 새 자리·동반자를 뜻합니다. 잃는 꿈은 사람·자리의 변화를 조심하라는 신호입니다.'},{ic:'🌊',n:'큰 물결',lv:'good',t:'밀려오는 큰 물결은 큰 재물과 변화를 뜻합니다. 물이 맑고 힘차면 큰 복이 밀려오는 길몽입니다.'}];
   var LB={great:['lb-great','대길몽 🌟'],good:['lb-good','길몽 🍀'],care:['lb-care','변화의 조짐 🌗']};
+  var D=[
+   {ic:'🐷',n:'돼지',lv:'great',sum:'재물운을 부르는 대표적인 길몽입니다.',d:[
+     {s:'돼지를 품에 안는 꿈',t:'큰 재물이 품 안으로 들어오는 최고의 길몽입니다. 뜻밖의 횡재나 목돈이 생길 조짐이니 복권과도 인연이 있습니다.'},
+     {s:'돼지가 집으로 들어오는 꿈',t:'집안에 재물과 복이 가득 들어옵니다. 사업이 번창하고 가정에 경사가 있을 좋은 신호입니다.'},
+     {s:'새끼 돼지를 보는 꿈',t:'작은 재물이 여러 번 들어오거나, 알뜰히 모은 것이 불어납니다. 꾸준한 이득이 따릅니다.'},
+     {s:'돼지를 잡거나 안고 오는 꿈',t:'큰 재물을 손에 넣을 징조입니다. 미뤄둔 일에서 목돈이 생기니 기회를 놓치지 마세요.'},
+     {s:'돼지가 도망가는 꿈',t:'들어올 재물이 빠져나갈 수 있습니다. 지출을 살피고 큰 결정은 신중히 하세요.'}]},
+   {ic:'🐲',n:'용',lv:'great',sum:'출세와 성공, 큰 명예를 뜻합니다.',d:[
+     {s:'용이 하늘로 승천하는 꿈',t:'최고의 출세운입니다. 오래 품어온 소원이 이루어지고 크게 이름을 떨칠 조짐입니다.'},
+     {s:'여의주를 얻는 꿈',t:'귀한 것을 손에 넣습니다. 큰 재물이나 명예, 귀한 인연이 찾아옵니다.'},
+     {s:'용을 타는 꿈',t:'높은 지위에 오르거나 귀인의 도움을 받습니다. 큰 뜻을 펼치기 좋은 때입니다.'},
+     {s:'용이 물에서 나오는 꿈',t:'오래 준비한 일이 마침내 세상에 드러납니다. 숨은 실력이 인정받습니다.'}]},
+   {ic:'🐍',n:'뱀',lv:'good',sum:'재물과 지혜, 생명력을 상징합니다.',d:[
+     {s:'뱀이 몸을 감는 꿈',t:'재물이 따라붙는 길몽입니다. 여성에게는 귀한 자식을 뜻하는 태몽이 되기도 합니다.'},
+     {s:'뱀에게 물리는 꿈',t:'뜻밖의 이득이 생기는 좋은 꿈입니다. 다만 몸이 아팠다면 건강을 살피라는 신호입니다.'},
+     {s:'여러 마리 뱀을 보는 꿈',t:'재물이나 인연이 여럿 들어옵니다. 사람과의 관계에서 이득이 있습니다.'},
+     {s:'큰 구렁이를 보는 꿈',t:'큰 재물이나 큰 인물과의 인연을 뜻합니다. 규모 있는 일이 열립니다.'},
+     {s:'뱀을 죽이는 꿈',t:'근심과 걱정이 사라지고 어려움을 이겨냅니다. 승리와 해결의 길몽입니다.'}]},
+   {ic:'💧',n:'맑은 물',lv:'good',sum:'재물과 정화, 새로운 시작을 뜻합니다.',d:[
+     {s:'맑은 물을 마시는 꿈',t:'건강과 재물이 회복됩니다. 몸도 마음도 맑아지는 좋은 기운입니다.'},
+     {s:'강이나 바다가 넘실대는 꿈',t:'큰 재물의 흐름을 뜻합니다. 규모 있는 일에서 이득이 있습니다.'},
+     {s:'맑은 우물물 꿈',t:'마르지 않는 복을 상징합니다. 꾸준하고 안정된 재물운이 따릅니다.'},
+     {s:'물이 집안에 차오르는 꿈',t:'재물이 집안 가득 들어옵니다. 살림이 넉넉해질 조짐입니다.'}]},
+   {ic:'🔥',n:'불',lv:'good',sum:'번성과 재물, 열정을 상징합니다.',d:[
+     {s:'활활 타오르는 불을 보는 꿈',t:'사업과 살림이 크게 이는 길몽입니다. 하는 일이 번창합니다.'},
+     {s:'집이나 산이 불타는 꿈',t:'놀랍지만 큰 재물이 이는 대표적 길몽입니다. 크게 번영할 조짐입니다.'},
+     {s:'불을 끄는 꿈',t:'근심과 위기가 해소됩니다. 어려운 일이 잘 마무리됩니다.'},
+     {s:'불씨를 살리는 꿈',t:'꺼져가던 일이 되살아납니다. 재기와 회복의 기운입니다.'}]},
+   {ic:'💩',n:'똥',lv:'great',sum:'큰 재물이 들어오는 대표적 길몽입니다.',d:[
+     {s:'똥을 밟는 꿈',t:'뜻밖의 재물운입니다. 예상치 못한 곳에서 이득이 생기니 복권과도 인연이 있습니다.'},
+     {s:'똥을 뒤집어쓰는 꿈',t:'큰 재물이 쏟아지는 최고의 길몽입니다. 더럽다 여기지 마세요, 복이 넘칩니다.'},
+     {s:'똥을 푸거나 치우는 꿈',t:'목돈이 들어옵니다. 막혔던 재물길이 시원하게 뚫립니다.'},
+     {s:'화장실에서 시원하게 일 보는 꿈',t:'근심이 풀리고 재물이 따릅니다. 답답하던 일이 해결됩니다.'}]},
+   {ic:'👴',n:'조상님',lv:'good',sum:'집안의 가호와 좋은 소식을 뜻합니다.',d:[
+     {s:'조상님이 웃는 얼굴로 나타나는 꿈',t:'집안에 좋은 일이 생깁니다. 조상의 보살핌으로 하는 일이 순조롭습니다.'},
+     {s:'조상님이 무언가를 주시는 꿈',t:'재물이나 복을 물려받습니다. 귀한 것을 얻을 좋은 조짐입니다.'},
+     {s:'조상님과 함께 식사하는 꿈',t:'가정이 화목하고 건강해집니다. 집안이 두루 평안합니다.'},
+     {s:'조상님이 화를 내거나 슬퍼하는 꿈',t:'조심하라는 경고일 수 있습니다. 제사나 집안일을 살피고 몸가짐을 바르게 하세요.'}]},
+   {ic:'🦷',n:'이빨',lv:'care',sum:'변화와 건강을 살피라는 신호입니다.',d:[
+     {s:'이빨이 빠지는 꿈',t:'구설이나 건강을 살피라는 신호입니다. 윗니는 윗사람, 아랫니는 아랫사람과의 일을 뜻하기도 합니다.'},
+     {s:'이빨이 흔들리는 꿈',t:'불안한 일이 생길 수 있습니다. 서두르지 말고 신중하게 처신하세요.'},
+     {s:'새 이빨이 나는 꿈',t:'새로운 시작과 회복을 뜻합니다. 지난 어려움을 딛고 다시 일어섭니다.'},
+     {s:'이빨이 튼튼하고 하얀 꿈',t:'건강과 안정을 상징합니다. 몸과 살림이 든든해집니다.'}]},
+   {ic:'👶',n:'아기',lv:'good',sum:'새로운 시작과 기쁨을 뜻합니다.',d:[
+     {s:'아기를 품에 안는 꿈',t:'새 출발과 기쁜 일이 찾아옵니다. 여성에게는 태몽이 되기도 합니다.'},
+     {s:'아기가 방긋 웃는 꿈',t:'좋은 소식이 옵니다. 기다리던 일이 기쁘게 풀립니다.'},
+     {s:'아기가 우는 꿈',t:'근심거리가 생길 수 있습니다. 주변을 세심히 살피면 무탈합니다.'},
+     {s:'예쁘고 건강한 아기를 보는 꿈',t:'좋은 결실과 복을 상징합니다. 정성 들인 일이 잘 자랍니다.'}]},
+   {ic:'💵',n:'돈',lv:'good',sum:'재물운과 금전의 흐름을 뜻합니다.',d:[
+     {s:'돈을 줍는 꿈',t:'뜻밖의 이득이 생깁니다. 작은 행운이 따르니 기분 좋은 일이 있습니다.'},
+     {s:'돈을 받는 꿈',t:'재물운이 들어옵니다. 도움이나 대가를 받을 좋은 조짐입니다.'},
+     {s:'돈을 세는 꿈',t:'재정이 잘 관리됩니다. 계획한 대로 돈이 모입니다.'},
+     {s:'큰돈을 잃어버리는 꿈',t:'지출을 조심하라는 신호입니다. 큰 계약이나 투자는 한 번 더 살피세요.'}]},
+   {ic:'💎',n:'금·보석',lv:'great',sum:'귀함과 큰 재물, 명예를 상징합니다.',d:[
+     {s:'금을 얻는 꿈',t:'큰 재물이나 귀한 인연이 찾아옵니다. 값진 것을 손에 넣을 조짐입니다.'},
+     {s:'보석이 반짝이는 꿈',t:'명예와 귀함을 뜻합니다. 사람들에게 인정받고 빛나는 자리에 섭니다.'},
+     {s:'반지나 목걸이를 받는 꿈',t:'좋은 인연이나 약속을 뜻합니다. 사랑과 신뢰가 깊어집니다.'},
+     {s:'보석이 깨지거나 잃는 꿈',t:'손실을 조심하라는 신호입니다. 귀한 것을 잘 간수하세요.'}]},
+   {ic:'🐯',n:'호랑이',lv:'good',sum:'권세와 큰 힘, 귀인을 뜻합니다.',d:[
+     {s:'호랑이를 타는 꿈',t:'권세와 출세를 뜻합니다. 높은 자리에 오르거나 큰 힘을 얻습니다.'},
+     {s:'호랑이가 따라오는 꿈',t:'귀인이나 큰 힘이 나를 돕습니다. 든든한 후원을 받습니다.'},
+     {s:'호랑이에게 쫓기는 꿈',t:'부담이나 경쟁이 있지만, 잘 이겨내면 큰 성공으로 이어집니다.'},
+     {s:'호랑이 새끼를 보는 꿈',t:'큰 인물이 될 자식의 태몽이거나, 장차 크게 될 일의 시작입니다.'}]},
+   {ic:'🌾',n:'곡식·쌀',lv:'good',sum:'풍요와 결실, 재물을 상징합니다.',d:[
+     {s:'쌀이 가득 쌓인 꿈',t:'풍요와 재물을 뜻합니다. 살림이 넉넉해지고 곳간이 찹니다.'},
+     {s:'곡식을 거두어들이는 꿈',t:'그동안의 노력이 결실을 맺습니다. 수확의 기쁨이 있습니다.'},
+     {s:'쌀이나 곡식을 받는 꿈',t:'재물이나 도움을 받습니다. 귀한 손길이 닿습니다.'},
+     {s:'누렇게 익은 들판을 보는 꿈',t:'큰 수확과 풍년을 상징합니다. 하는 일마다 결실이 큽니다.'}]},
+   {ic:'💒',n:'결혼',lv:'good',sum:'새로운 인연과 경사를 뜻합니다.',d:[
+     {s:'결혼식을 올리는 꿈',t:'새로운 인연이나 경사가 있습니다. 인생의 새 국면이 열립니다.'},
+     {s:'남의 결혼식을 보는 꿈',t:'좋은 소식이 들려옵니다. 기쁜 일에 함께하게 됩니다.'},
+     {s:'신랑·신부가 되는 꿈',t:'새 출발과 변화를 뜻합니다. 마음먹은 일을 시작하기 좋습니다.'},
+     {s:'파혼하거나 결혼이 깨지는 꿈',t:'관계나 일의 정리·변화를 뜻합니다. 매듭을 잘 지으면 새 길이 열립니다.'}]},
+   {ic:'⚰️',n:'죽음',lv:'good',sum:'끝과 새로운 시작, 재생을 뜻합니다.',d:[
+     {s:'자신이 죽는 꿈',t:'낡은 것이 가고 새로운 삶이 시작됩니다. 재생과 큰 변화의 길몽입니다.'},
+     {s:'남이 죽는 꿈',t:'그 사람과의 관계에 변화가 오거나, 묵은 근심이 해소됩니다.'},
+     {s:'죽은 사람이 다시 살아나는 꿈',t:'끝났다 여긴 일이 되살아납니다. 회복과 재기의 기운입니다.'},
+     {s:'장례식을 보는 꿈',t:'묵은 일이 정리되고 새 국면이 열립니다. 지난 일을 잘 마무리합니다.'}]},
+   {ic:'🩸',n:'피',lv:'good',sum:'붉은 피는 재물을 상징합니다.',d:[
+     {s:'피를 보는 꿈',t:'재물운을 뜻합니다. 붉은 피는 돈으로 통하니 이득이 따릅니다.'},
+     {s:'피를 뒤집어쓰는 꿈',t:'큰 재물이 들어오는 길몽입니다. 뜻밖의 목돈이 생깁니다.'},
+     {s:'상처에서 피가 나는 꿈',t:'상황에 따라 재물이 들고 남을 뜻합니다. 마음을 다잡으면 이롭습니다.'},
+     {s:'남의 피를 보는 꿈',t:'주변의 도움이나 재물이 따릅니다. 좋은 인연에서 이득이 있습니다.'}]},
+   {ic:'⛰️',n:'산',lv:'good',sum:'목표 달성과 성취를 뜻합니다.',d:[
+     {s:'높은 산에 오르는 꿈',t:'목표를 이루고 출세합니다. 오르막 끝에 큰 성취가 기다립니다.'},
+     {s:'산 정상에 서는 꿈',t:'성취와 명예를 뜻합니다. 마침내 뜻을 이루고 인정받습니다.'},
+     {s:'산에서 내려오는 꿈',t:'한 고비가 일단락됩니다. 잠시 쉬며 다음을 준비할 때입니다.'},
+     {s:'푸르고 웅장한 산을 보는 꿈',t:'건강과 안정을 상징합니다. 든든한 기반이 마련됩니다.'}]},
+   {ic:'🐟',n:'물고기',lv:'good',sum:'재물과 성과, 결실을 뜻합니다.',d:[
+     {s:'물고기를 잡는 꿈',t:'재물과 성과를 얻습니다. 애쓴 일에서 실속 있는 이득이 있습니다.'},
+     {s:'큰 물고기를 보는 꿈',t:'큰 재물이나 귀한 자식의 태몽을 뜻합니다. 규모 있는 복이 옵니다.'},
+     {s:'물고기 떼가 헤엄치는 꿈',t:'재물이 여럿 들어옵니다. 여러 방면에서 이득이 생깁니다.'},
+     {s:'물고기가 죽거나 놓치는 꿈',t:'기회를 놓치지 않도록 주의하라는 신호입니다. 서두르지 말되 때를 살피세요.'}]},
+   {ic:'🌸',n:'꽃',lv:'good',sum:'경사와 사랑, 기쁨을 뜻합니다.',d:[
+     {s:'꽃이 활짝 핀 꿈',t:'경사와 좋은 일이 찾아옵니다. 하는 일이 화사하게 피어납니다.'},
+     {s:'꽃을 선물받는 꿈',t:'사랑과 좋은 인연을 뜻합니다. 마음을 나눌 사람이 가까이 있습니다.'},
+     {s:'꽃이 시들거나 지는 꿈',t:'이별이나 변화를 뜻합니다. 지나간 것은 보내고 새것을 맞이하세요.'},
+     {s:'꽃밭을 거니는 꿈',t:'번영과 기쁨을 상징합니다. 마음이 풍요롭고 즐거운 일이 많습니다.'}]},
+   {ic:'🌧️',n:'비·눈',lv:'good',sum:'정화와 재물, 복이 쌓임을 뜻합니다.',d:[
+     {s:'단비가 내리는 꿈',t:'재물과 복이 촉촉이 내립니다. 메마르던 일에 좋은 기운이 돕니다.'},
+     {s:'눈이 소복이 쌓이는 꿈',t:'복이 차곡차곡 쌓입니다. 시간이 지날수록 좋아지는 기운입니다.'},
+     {s:'폭우나 폭설이 쏟아지는 꿈',t:'큰 변화의 조짐입니다. 지나고 나면 맑게 개니 담담히 지나보내세요.'},
+     {s:'비가 그치고 맑게 개는 꿈',t:'근심이 사라지고 밝은 날이 옵니다. 어려움이 풀립니다.'}]},
+   {ic:'👟',n:'신발',lv:'care',sum:'인연과 기반, 새 출발을 뜻합니다.',d:[
+     {s:'새 신발을 얻는 꿈',t:'새로운 인연이나 일자리, 출발을 뜻합니다. 좋은 자리가 생깁니다.'},
+     {s:'신발을 잃어버리는 꿈',t:'인연이나 기반이 흔들릴 수 있습니다. 소중한 것을 잘 지키세요.'},
+     {s:'발에 꼭 맞는 신발을 신는 꿈',t:'나에게 맞는 자리와 인연을 만납니다. 편안하고 안정됩니다.'},
+     {s:'헌 신발을 신는 꿈',t:'익숙한 관계나 방식에 변화가 필요합니다. 새롭게 정비할 때입니다.'}]},
+   {ic:'🌊',n:'큰 물결',lv:'good',sum:'큰 재물과 변화의 흐름을 뜻합니다.',d:[
+     {s:'큰 파도가 밀려오는 꿈',t:'큰 재물이나 변화의 흐름이 다가옵니다. 기회를 맞이할 준비를 하세요.'},
+     {s:'파도를 시원하게 타는 꿈',t:'변화의 물결을 잘 탑니다. 기회를 놓치지 않고 크게 이룹니다.'},
+     {s:'파도에 휩쓸리는 꿈',t:'큰 변화 속에서 중심을 잡으라는 신호입니다. 침착하면 이겨냅니다.'},
+     {s:'잔잔한 물결을 바라보는 꿈',t:'평온과 안정을 뜻합니다. 마음이 고요하고 일이 순조롭습니다.'}]}
+  ];
   var chips=document.getElementById('dreamChips'),out=document.getElementById('dreamOut');
-  DREAMS.forEach(function(dr){var c=document.createElement('div');c.className='chip';c.innerHTML='<div class="ci">'+dr.ic+'</div><div class="cn">'+dr.n+'</div>';c.addEventListener('click',function(){document.querySelectorAll('#dreamChips .chip').forEach(function(x){x.classList.remove('on');});c.classList.add('on');render(dr);});chips.appendChild(c);});
-  function render(dr){var lb=LB[dr.lv];out.innerHTML='<div style="text-align:center;margin-bottom:6px"><span style="font-size:40px">'+dr.ic+'</span></div><div style="text-align:center;margin-bottom:10px"><span class="luck-badge '+lb[0]+'">'+lb[1]+'</span></div><div class="chong-text" style="margin-top:6px">'+dr.t+'</div><div class="fr-num-label">이 꿈이 부르는 행운번호</div>';balls6(pick6(seedRand(hashStr(dr.n)+TK)),out);}
+  D.forEach(function(dr){var c=document.createElement('div');c.className='chip';c.innerHTML='<div class="ci">'+dr.ic+'</div><div class="cn">'+dr.n+'</div>';c.addEventListener('click',function(){document.querySelectorAll('#dreamChips .chip').forEach(function(x){x.classList.remove('on');});c.classList.add('on');render(dr);});chips.appendChild(c);});
+  function render(dr){
+    var lb=LB[dr.lv];
+    var h='<div style="text-align:center;margin-bottom:6px"><span style="font-size:42px">'+dr.ic+'</span><div style="font-family:\'Noto Serif KR\';font-size:19px;font-weight:700;color:var(--gold-soft);margin-top:2px">'+dr.n+' 꿈</div></div>';
+    h+='<div style="text-align:center;margin-bottom:6px"><span class="luck-badge '+lb[0]+'">'+lb[1]+'</span></div>';
+    h+='<div style="text-align:center;font-size:12.5px;color:var(--ivory-dim);margin-bottom:6px">'+dr.sum+'</div>';
+    dr.d.forEach(function(x){h+='<div class="dream-item"><div class="di-s">🌙 '+x.s+'</div><div class="di-t">'+x.t+'</div></div>';});
+    h+='<div class="fr-num-label">이 꿈이 부르는 행운번호</div>';
+    out.innerHTML=h;
+    balls6(pick6(seedRand(hashStr(dr.n)+TK)),out);
+  }
 })();
 
 /* 8. 손 없는 날 */
@@ -894,29 +1060,36 @@ function copyAcct(){
 (function(){var cur=((CUR_Y-4)%12+12)%12;var map=[[[8,0,4],[2,3,4]],[[5,9,1],[11,0,1]],[[2,6,10],[8,9,10]],[[11,3,7],[5,6,7]]];var tribes=[],stage='';map.forEach(function(g){if(g[1].indexOf(cur)>=0){g[0].forEach(function(b){tribes.push(ZODIAC[b]);});stage=['들삼재','눌삼재','날삼재'][g[1].indexOf(cur)];}});var el=document.getElementById('samjaeBar');if(el)el.innerHTML=tribes.length?'🧿 '+CUR_Y+'년 삼재 띠 : <b>'+tribes.join('·')+'</b>띠 ('+stage+')':'🧿 '+CUR_Y+'년은 삼재 없이 순한 해입니다';})();
 function openSupport(){document.getElementById('supportModal').classList.add('on');}
 function closeSupport(){document.getElementById('supportModal').classList.remove('on');}
-/* 궁합 */
+/* 궁합 (성별·생년월일) */
 (function(){
-  var y1=document.getElementById('g1year'),y2=document.getElementById('g2year'),btn=document.getElementById('gunghapBtn'),out=document.getElementById('gunghapOut');
-  for(var y=CUR_Y;y>=1930;y--){var o=document.createElement('option');o.value=y;o.textContent=y+'년';y1.appendChild(o.cloneNode(true));y2.appendChild(o);}
-  y1.value=1970;y2.value=1972;
+  var y1=document.getElementById('g1year'),m1=document.getElementById('g1month'),dd1=document.getElementById('g1day'),s1=document.getElementById('g1sex');
+  var y2=document.getElementById('g2year'),m2=document.getElementById('g2month'),dd2=document.getElementById('g2day'),s2=document.getElementById('g2sex');
+  var btn=document.getElementById('gunghapBtn'),out=document.getElementById('gunghapOut');
+  function fillY(sel){for(var y=CUR_Y;y>=1930;y--){var o=document.createElement('option');o.value=y;o.textContent=y+'년';sel.appendChild(o);}}
+  function fillN(sel,n,suf){for(var i=1;i<=n;i++){var o=document.createElement('option');o.value=i;o.textContent=i+suf;sel.appendChild(o);}}
+  fillY(y1);fillY(y2);fillN(m1,12,'월');fillN(m2,12,'월');fillN(dd1,31,'일');fillN(dd2,31,'일');
+  y1.value=1970;y2.value=1972;m1.value=1;m2.value=1;dd1.value=1;dd2.value=1;
   var samhap=[[8,0,4],[5,9,1],[2,6,10],[11,3,7]];
   var yukhap={0:1,1:0,2:11,11:2,3:10,10:3,4:9,9:4,5:8,8:5,6:7,7:6};
   var chung={0:6,6:0,1:7,7:1,2:8,8:2,3:9,9:3,4:10,10:4,5:11,11:5};
   function rel(a,b){for(var i=0;i<samhap.length;i++){if(samhap[i].indexOf(a)>=0&&samhap[i].indexOf(b)>=0&&a!==b)return'samhap';}if(yukhap[a]===b)return'yukhap';if(chung[a]===b)return'chung';if(a===b)return'same';return'normal';}
   var REL={samhap:{base:92,t:'삼합(三合)의 인연입니다. 서로를 끌어주고 채워주는 최고의 궁합으로, 함께할수록 복이 배가되는 사이입니다.'},yukhap:{base:88,t:'육합(六合)의 인연입니다. 짝을 이루듯 잘 맞아 조화롭고 편안하며, 서로에게 기댈 수 있는 사이입니다.'},same:{base:78,t:'같은 띠의 인연입니다. 닮은 점이 많아 마음이 잘 통하지만, 비슷한 만큼 서로 한 발 양보하면 더욱 좋습니다.'},normal:{base:74,t:'무난하고 편안한 인연입니다. 큰 굴곡 없이 서로를 존중하면 오래도록 정이 깊어지는 사이입니다.'},chung:{base:62,t:'충(沖)의 인연입니다. 강하게 끌리지만 부딪힘도 있어, 서로의 다름을 인정하고 배려하면 오히려 단단해지는 사이입니다.'}};
   function grade(s){return s>=90?'천생연분 💖':s>=82?'아주 좋은 인연 💕':s>=74?'좋은 인연 💗':s>=66?'노력하는 인연 💛':'이해가 필요한 인연 🤍';}
+  function sexIcon(v){return v==='남'?'<span style="color:#7db4ff">♂</span>':'<span style="color:#ff9ec4">♀</span>';}
   function show(){
     var n1=(document.getElementById('g1name').value||'첫 번째 분').trim();
     var n2=(document.getElementById('g2name').value||'두 번째 분').trim();
-    var Y1=+y1.value,Y2=+y2.value;
+    var Y1=+y1.value,M1=+m1.value,D1=+dd1.value,X1=s1.value;
+    var Y2=+y2.value,M2=+m2.value,D2=+dd2.value,X2=s2.value;
     var b1=((Y1-4)%12+12)%12,b2=((Y2-4)%12+12)%12;
     var r=rel(b1,b2);var info=REL[r];
-    var h=hashStr(n1+n2+Y1+Y2);
+    var h=hashStr(n1+n2+Y1+M1+D1+Y2+M2+D2+X1+X2);
     var score=info.base+(h%11)-5; if(score>99)score=99; if(score<48)score=48;
+    var coupleType = (X1!==X2)?'이성':'동성';
     out.innerHTML='';
     var wrap=document.createElement('div');wrap.style.textAlign='center';
-    wrap.innerHTML='<div style="font-family:\'Noto Serif KR\';font-size:16px;color:var(--gold-soft);margin-top:8px">'+ZODIAC_EMOJI[b1]+' '+n1+' <span style="color:var(--lotus)">♥</span> '+n2+' '+ZODIAC_EMOJI[b2]+'</div>'+
-      '<div style="font-size:12.5px;color:var(--ivory-dim);margin-top:4px">'+ZODIAC[b1]+'띠 · '+ZODIAC[b2]+'띠</div>'+
+    wrap.innerHTML='<div style="font-family:\'Noto Serif KR\';font-size:16px;color:var(--gold-soft);margin-top:8px">'+n1+' '+sexIcon(X1)+' <span style="color:var(--lotus)">♥</span> '+sexIcon(X2)+' '+n2+'</div>'+
+      '<div style="font-size:12px;color:var(--ivory-dim);margin-top:5px">'+ZODIAC[b1]+'띠 · '+Y1+'.'+pad2(M1)+'.'+pad2(D1)+'생 &nbsp; / &nbsp; '+ZODIAC[b2]+'띠 · '+Y2+'.'+pad2(M2)+'.'+pad2(D2)+'생</div>'+
       '<div class="score-num" style="font-size:52px;margin-top:14px">'+score+'<small>점</small></div>'+
       '<div style="font-family:\'Noto Serif KR\';font-size:18px;color:var(--lotus);font-weight:700;margin-top:4px">'+grade(score)+'</div>'+
       '<div class="score-track" style="margin-top:14px"><div class="score-fill" id="gfill" style="width:0%"></div></div>';
@@ -1072,7 +1245,7 @@ function makeQRSave(results){
 function closeQRSave(){document.getElementById('qrSaveModal').classList.remove('on');}
 /* 유튜브 최신 영상 */
 (function(){
-  var YOUTUBE_API_KEY="AIzaSyCay1HqpfFPr0bJSQ1IFLyi5Bp_TktwAKw";
+  var YOUTUBE_API_KEY="여기에_사이트용_키를_붙여넣으세요";
   var CHANNEL_ID="UCDPClYcQoApFkW2Ylnr3bGg";
   var grid=document.getElementById('ytGrid');if(!grid)return;
   var moreBtn='<a class="yt-more" href="https://youtube.com/channel/'+CHANNEL_ID+'/videos" target="_blank" rel="noopener">▶ 채널의 모든 영상 보기</a>';
